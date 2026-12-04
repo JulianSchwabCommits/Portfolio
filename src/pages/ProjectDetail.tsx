@@ -14,6 +14,7 @@ interface Project {
   github_url?: string;
   demo_url?: string;
   image_url?: string;
+  images?: string[];
 }
 
 const ProjectDetail = () => {
@@ -142,12 +143,6 @@ const ProjectDetail = () => {
                       zIndex: 100,
                       position: 'relative'
                     }}
-                    onClick={(e) => {
-                      // Force navigation if needed
-                      if (project.github_url) {
-                        window.open(project.github_url, '_blank');
-                      }
-                    }}
                   >
                     GitHub →
                   </a>
@@ -170,12 +165,6 @@ const ProjectDetail = () => {
                       zIndex: 100,
                       position: 'relative'
                     }}
-                    onClick={(e) => {
-                      // Force navigation if needed
-                      if (project.demo_url) {
-                        window.open(project.demo_url, '_blank');
-                      }
-                    }}
                   >
                     Live Demo →
                   </a>
@@ -184,21 +173,41 @@ const ProjectDetail = () => {
             </motion.div>
           </div>
 
-          {/* Image */}
-          {project.image_url && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-12"
-            >
-              <img 
-                src={project.image_url} 
-                alt={project.title}
-                className="w-full h-auto rounded-2xl"
-              />
-            </motion.div>
-          )}
+          {/* Screenshots */}
+          {(() => {
+            const images = [...(project.images ?? []), ...(project.image_url ? [project.image_url] : [])];
+            if (images.length === 0) return null;
+            return (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mb-12 space-y-6"
+              >
+                <a href={images[0]} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={images[0]}
+                    alt={`${project.title} screenshot 1`}
+                    className="w-full h-auto rounded-2xl border border-white/10"
+                  />
+                </a>
+                {images.length > 1 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {images.slice(1).map((src, i) => (
+                      <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                        <img
+                          src={src}
+                          alt={`${project.title} screenshot ${i + 2}`}
+                          loading="lazy"
+                          className="w-full h-auto rounded-xl border border-white/10 hover:opacity-90 transition-opacity"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            );
+          })()}
 
           {/* Description */}
           <motion.div
@@ -244,4 +253,4 @@ const ProjectDetail = () => {
   );
 };
 
-export default ProjectDetail; 
+export default ProjectDetail; 

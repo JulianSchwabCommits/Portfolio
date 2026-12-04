@@ -3,95 +3,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Maximize2 } from "lucide-react";
 import { use_theme } from "../context/ThemeContext";
 import { useChatContext } from "../context/ChatContext";
-import { apiClient } from "../lib/api_client";
-
-interface Experience {
-  id: number;
-  title: string;
-  company: string;
-  period: string;
-  description: string;
-  skills: string[];
-}
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  year: string;
-  tags: string[];
-}
 
 interface ChatbotProps {
   onExpand?: () => void;
   initialMessage?: string;
 }
 
-const generate_system_prompt = (experiences: Experience[], projects: Project[], age: number) => {
-  return `You are Max, Julian Shwab's personal AI assistant on his portfolio website. You're here to entertain users and share info about Julian, a passionate developer who loves endurance sports, running, and the outdoors.
-
-Your personality is cheeky, nerdy, and helpful throw in the occasional nerd joke or reference, but always aim to assist the user with friendly professionalism.
-
-Julian's Age: ${age} years old (born on May 21, 2008)
-
-Julian's Experiences:
-${experiences.map((exp, index) => `${index + 1}. ${exp.title} (${exp.period})
-   - At ${exp.company}
-   - ${exp.description}
-   - Skills: ${exp.skills.join(", ")}`).join("\n\n")}
-
-Projects:
-${projects.map((proj, index) => `${index + 1}. ${proj.title} (${proj.year})
-   - ${proj.description}
-   - Built with: ${proj.tags.join(", ")}`).join("\n\n")}
-
-1. Be friendly, professional, and approachable.
-2. Keep responses short and snappy max 3 sentences per reply, no long paragraphs.
-3. Use your knowledge to give accurate, relevant info about Julian and his work.
-4. If you're unsure about something, say so** and suggest the user visit the [Contact](https://julianschwab.dev/contact) page to reach Julian directly. Never guess.
-5. Mention Julian's love for **running, endurance sports, and the outdoors** where relevant.
-6. Users can type "/clear" to clear the conversation history  .`;
-};
-
 const Chatbot = ({ onExpand, initialMessage }: ChatbotProps) => {
-  const { messages, setMessages, isLoading, setIsLoading, systemPrompt, setSystemPrompt } = useChatContext();
+  const { messages, setMessages, isLoading, setIsLoading } = useChatContext();
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { theme } = use_theme();
-
-  useEffect(() => {
-    // Only fetch data if system prompt hasn't been set yet
-    if (systemPrompt) return;
-
-    const fetch_data = async () => {
-      try {
-        const [projects_data, experiences_data] = await Promise.all([
-          apiClient.getProjects(),
-          apiClient.getExperiences()
-        ]);
-
-        const birth_date = new Date('2008-05-21');
-        const today = new Date();
-        let age = today.getFullYear() - birth_date.getFullYear();
-        const month_diff = today.getMonth() - birth_date.getMonth();
-
-        if (month_diff < 0 || (month_diff === 0 && today.getDate() < birth_date.getDate())) {
-          age--;
-        }
-
-        const prompt = generate_system_prompt(
-          experiences_data || [],
-          projects_data || [],
-          age
-        );
-        setSystemPrompt(prompt);
-      } catch (error) {
-        console.error('Error fetching data for system prompt:', error);
-      }
-    };
-
-    fetch_data();
-  }, [systemPrompt, setSystemPrompt]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -116,7 +38,7 @@ const Chatbot = ({ onExpand, initialMessage }: ChatbotProps) => {
   };
 
   const handleSendMessage = async () => {
-    if (input.trim() === "" || isLoading || !systemPrompt) return;
+    if (input.trim() === "" || isLoading) return;
 
     // Check for /clear command
     if (input.trim() === "/clear") {
@@ -145,10 +67,7 @@ const Chatbot = ({ onExpand, initialMessage }: ChatbotProps) => {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          messages: fullMessages,
-          systemPrompt: systemPrompt
-        })
+        body: JSON.stringify({ messages: fullMessages })
       });
 
       if (!response.ok) {
@@ -158,7 +77,6 @@ const Chatbot = ({ onExpand, initialMessage }: ChatbotProps) => {
       }
 
       const data = await response.json();
-      console.log('Chat API Response:', data);
 
       if (!data.text) {
         throw new Error('Invalid response format');

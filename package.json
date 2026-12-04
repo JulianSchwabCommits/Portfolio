@@ -10,7 +10,9 @@
     "build:prod": "vite build --mode production",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "npm run build:prod && wrangler deploy"
+    "deploy": "npm run build:prod && wrangler pages deploy dist --project-name=portfolio --branch=main",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -82,6 +84,7 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
     "vite": "^6.2.3",
+    "vitest": "^3.2.7",
     "wrangler": "^4.40.3"
   }
 }
