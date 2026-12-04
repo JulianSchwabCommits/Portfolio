@@ -8,7 +8,7 @@ This is a React portfolio site deployed on **Cloudflare Pages** with serverless 
 - **Backend**: Cloudflare Pages Functions in `/functions/api/` (chat.js, data.js)
 - **Database**: Supabase for portfolio data and analytics
 - **AI Chat**: Gemini API integration for the portfolio assistant "Max"
-- **Security**: Custom Cloudflare Worker (`src/worker.js`) for security headers
+- **Security**: Security headers in `public/_headers`
 
 ## Key File Structure
 
@@ -139,7 +139,7 @@ className={commonPatterns.STANDARD_CARD}
 
 ## Security Considerations
 - All API calls go through Cloudflare Pages Functions (never direct client-side database access)
-- Security headers enforced via `src/worker.js` and `wrangler.toml`
+- Security headers set in `public/_headers`
 - CSP allows specific external domains: fonts.googleapis.com
 ## Deployment
 - Deployed to Cloudflare Pages with automatic builds from main branch

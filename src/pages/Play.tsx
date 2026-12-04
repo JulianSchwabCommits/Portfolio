@@ -12,6 +12,7 @@ interface Project {
   github_url: string | null;
   tags: string[];
   year: string;
+  images?: string[] | null;
 }
 
 const Play = () => {
@@ -92,6 +93,7 @@ const Play = () => {
                 technologies={project.tags}
                 demo_url={project.demo_url}
                 github_url={project.github_url}
+                cover_image={project.images?.[0] ?? null}
               />
             ))}
           </div>

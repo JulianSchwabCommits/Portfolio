@@ -11,6 +11,7 @@ interface ProjectCardProps {
   technologies: string[];
   demo_url: string | null;
   github_url: string | null;
+  cover_image?: string | null;
 }
 
 // Custom hook to detect mobile devices
@@ -86,7 +87,8 @@ const ProjectCard = ({
   year,
   technologies,
   demo_url,
-  github_url
+  github_url,
+  cover_image
 }: ProjectCardProps) => {
   const { theme } = use_theme();
   const navigate = useNavigate();
@@ -99,10 +101,7 @@ const ProjectCard = ({
       return;
     }
     
-    // Only navigate on desktop devices
-    if (!is_mobile) {
-      navigate(`/projects/${id}`);
-    }
+    navigate(`/projects/${id}`);
   };
   
   return (
@@ -113,9 +112,7 @@ const ProjectCard = ({
       className="h-full"
       style={{ perspective: '1000px' }}
     >      <div
-        ref={ref}        className={`glass-morphism rounded-2xl overflow-hidden p-8 h-full flex flex-col justify-between transition-all duration-200 ${
-          !is_mobile ? 'cursor-pointer' : ''
-        } transform-gpu ${
+        ref={ref}        className={`glass-morphism rounded-2xl overflow-hidden p-8 h-full flex flex-col justify-between transition-all duration-200 cursor-pointer transform-gpu ${
           isHovered 
             ? theme === 'light' 
               ? 'shadow-2xl shadow-gray-900/30' 
@@ -150,6 +147,14 @@ const ProjectCard = ({
         <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/10 rounded-2xl pointer-events-none" />
         
         <div className="flex-1 relative z-20 transform-gpu" style={{ transform: 'translateZ(20px)' }}>
+          {cover_image && (
+            <img
+              src={cover_image}
+              alt={`${title} screenshot`}
+              loading="lazy"
+              className="w-full aspect-video object-cover object-top rounded-xl mb-6 border border-white/10"
+            />
+          )}
           <div className="flex justify-between items-start mb-4">
             <span className={`text-lg transition-colors duration-200 ${
               isHovered ? 'text-gray-300' : theme === 'light' ? 'text-gray-600' : 'text-gray-400'
