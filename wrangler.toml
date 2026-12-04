@@ -1,6 +1,0 @@
-name = "portfolio"
-compatibility_date = "2025-06-16"
-pages_build_output_dir = "./dist"
-
-# Cloudflare Pages project. Functions live in ./functions, headers in public/_headers.
-# Deployed by .github/workflows/ci-deploy.yml after tests pass.
