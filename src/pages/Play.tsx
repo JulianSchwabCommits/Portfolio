@@ -82,19 +82,26 @@ const Play = () => {
             </p>
           </div>
         ) : (
-          <div className="columns-1 md:columns-2 gap-8">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                id={project.id}
-                title={project.title}
-                description={project.description}
-                year={project.year}
-                technologies={project.tags}
-                demo_url={project.demo_url}
-                github_url={project.github_url}
-                cover_image={project.images?.[0] ?? null}
-              />
+          // Two independent columns, so a short card lets the next one move up.
+          // On mobile the columns dissolve and "order" keeps the original sequence.
+          <div className="flex flex-col md:flex-row md:items-start gap-8">
+            {[0, 1].map((column) => (
+              <div key={column} className="contents md:flex md:flex-1 md:min-w-0 md:flex-col md:gap-8">
+                {projects.map((project, index) => index % 2 === column && (
+                  <div key={project.id} style={{ order: index }}>
+                    <ProjectCard
+                      id={project.id}
+                      title={project.title}
+                      description={project.description}
+                      year={project.year}
+                      technologies={project.tags}
+                      demo_url={project.demo_url}
+                      github_url={project.github_url}
+                      cover_image={project.images?.[0] ?? null}
+                    />
+                  </div>
+                ))}
+              </div>
             ))}
           </div>
         )}
