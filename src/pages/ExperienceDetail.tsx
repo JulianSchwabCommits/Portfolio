@@ -168,7 +168,7 @@ const ExperienceDetail = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mb-12"
           >
-            <p className={`text-xl leading-relaxed ${
+            <p className={`text-xl leading-relaxed whitespace-pre-line ${
               theme === 'light' ? 'text-gray-700' : 'text-gray-200'
             }`}>{experience.description}</p>
           </motion.div>
