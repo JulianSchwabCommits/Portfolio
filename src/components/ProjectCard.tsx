@@ -109,10 +109,10 @@ const ProjectCard = ({
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7 }}
-      className="h-full"
+      className="mb-8 break-inside-avoid"
       style={{ perspective: '1000px' }}
     >      <div
-        ref={ref}        className={`glass-morphism rounded-2xl overflow-hidden p-8 h-full flex flex-col justify-between transition-all duration-200 cursor-pointer transform-gpu ${
+        ref={ref}        className={`glass-morphism rounded-2xl overflow-hidden p-8 flex flex-col transition-all duration-200 cursor-pointer transform-gpu ${
           isHovered 
             ? theme === 'light' 
               ? 'shadow-2xl shadow-gray-900/30' 
