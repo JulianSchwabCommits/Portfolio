@@ -169,7 +169,7 @@ const ExperienceCard = ({ exp, index }: { exp: Experience; index: number }) => {
             }`}>{exp.period}</div>
           </div>
           
-          <p className={`mb-4 transition-colors duration-200 ${
+          <p className={`mb-4 whitespace-pre-line transition-colors duration-200 ${
             isHovered ? 'text-gray-200' : theme === 'light' ? 'text-gray-700' : 'text-gray-300'
           }`}>{exp.description}</p>
           
