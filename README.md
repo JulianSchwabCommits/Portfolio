@@ -12,7 +12,7 @@ My personal portfolio: experience, projects and "Max", an AI assistant that answ
 | API | Cloudflare Pages Functions (`functions/api`) |
 | Data | Supabase (Postgres) — projects, experiences, about texts |
 | AI chat | Gemini API, called server-side with a prompt built from the database |
-| Hosting | Cloudflare Pages, deployed by GitHub Actions |
+| Hosting | Cloudflare Pages, deployed by its Git integration |
 
 ```
 Browser ──▶ Cloudflare Pages (static React app)
@@ -33,7 +33,7 @@ For the API functions locally, create `.dev.vars` with `SUPABASE_URL`, `SUPABASE
 
 ## CI/CD
 
-Every push and pull request runs type-check, tests and a production build (`.github/workflows/ci-deploy.yml`). Only when all of that passes on `main` is the site deployed to Cloudflare Pages.
+Every push and pull request runs type-check, tests and a production build in GitHub Actions (`.github/workflows/ci.yml`). Cloudflare Pages deploys `main` through its Git integration. That deployment does not wait for the checks, so changes go through pull requests and are merged only when the checks pass.
 
 ## History
 
