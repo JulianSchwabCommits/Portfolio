@@ -53,6 +53,11 @@ class ApiClient {
     return this.fetchData<any>(`?table=experiences&id=${id}`);
   }
 
+  // Get contact details (email, github, linkedin)
+  async getContact() {
+    return this.fetchData<{ name: string; value: string }[]>('?table=contact');
+  }
+
   // Get about data
   async getAbout() {
     return this.fetchData<any[]>('?table=about');

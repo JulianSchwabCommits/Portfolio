@@ -25,7 +25,7 @@ export async function onRequestGet({ request, env }) {
     const id = url.searchParams.get('id');
     
     // Validate table parameter (whitelist allowed tables)
-    const allowedTables = ['projects', 'experiences', 'about'];
+    const allowedTables = ['projects', 'experiences', 'about', 'contact'];
     if (!table || !allowedTables.includes(table)) {
       return new Response(JSON.stringify({ 
         error: 'Invalid or missing table parameter',
@@ -38,7 +38,10 @@ export async function onRequestGet({ request, env }) {
 
     const supabase = getSupabaseClient(env);
     
-    let query = supabase.from(table).select('*');
+    // 'contact' is the public part of the config table; other keys stay private
+    let query = table === 'contact'
+      ? supabase.from('config').select('name,value').in('name', ['email', 'github', 'linkedin'])
+      : supabase.from(table).select('*');
     
     // Add specific filters based on table
     switch (table) {
