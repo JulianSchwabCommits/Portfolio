@@ -1,7 +1,3 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -18,8 +14,6 @@ import { ChatProvider } from "./context/ChatContext";
 import ProjectDetail from "./pages/ProjectDetail";
 import ExperienceDetail from './pages/ExperienceDetail';
 import usePageTitle from "./hooks/use-page-title";
-
-const queryClient = new QueryClient();
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -44,24 +38,18 @@ const App = () => {
   usePageTitle();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <ChatProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <BrowserRouter>
-              <div className="relative">
-                <CursorShadow />
-                <Navbar />
-                <SearchPopup />
-                <AnimatedRoutes />
-              </div>
-            </BrowserRouter>
-          </TooltipProvider>
-        </ChatProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <ChatProvider>
+        <BrowserRouter>
+          <div className="relative">
+            <CursorShadow />
+            <Navbar />
+            <SearchPopup />
+            <AnimatedRoutes />
+          </div>
+        </BrowserRouter>
+      </ChatProvider>
+    </ThemeProvider>
   );
 };
 
