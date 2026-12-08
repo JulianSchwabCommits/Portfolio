@@ -5,27 +5,44 @@ import PageTransition from "../components/PageTransition";
 import Chatbot from "../components/Chatbot";
 import ChatbotPopup from '../components/ChatbotPopup';
 import { use_theme } from '../context/ThemeContext';
+import { apiClient } from '../lib/api_client';
 
-const contactInfo = [
+// The values live in the Supabase config table; this only describes how to show them
+const contactTypes = [
   {
+    name: "email",
     icon: <Mail className="w-5 h-5" />,
     label: "Email",
-    value: "me@julianschwab.dev",
-    href: "mailto:me@julianschwab.dev"
+    display: (value: string) => value,
+    href: (value: string) => `mailto:${value}`
   },
   {
+    name: "github",
     icon: <Github className="w-5 h-5" />,
     label: "GitHub",
-    value: "JulianSchwabCommits",
-    href: "https://github.com/JulianSchwabCommits"
+    display: (url: string) => url.replace(/\/+$/, "").split("/").pop(),
+    href: (url: string) => url
   },
   {
+    name: "linkedin",
     icon: <Linkedin className="w-5 h-5" />,
     label: "LinkedIn",
-    value: "julian-schwab",
-    href: "https://www.linkedin.com/in/julian-schwab-680349263"
+    // drop the number LinkedIn appends to profile URLs
+    display: (url: string) => url.replace(/\/+$/, "").split("/").pop()?.replace(/-\d+$/, ""),
+    href: (url: string) => url
   }
 ];
+
+// Shown only if the config cannot be loaded, so visitors can still reach me
+const fallbackContact = [{ name: "email", value: "me@julianschwab.dev" }];
+
+const toContactInfo = (rows: { name: string; value: string }[]) =>
+  contactTypes.flatMap(type => {
+    const row = rows.find(r => r.name === type.name);
+    return row
+      ? [{ icon: type.icon, label: type.label, value: type.display(row.value), href: type.href(row.value) }]
+      : [];
+  });
 
 // Custom hook for 3D tilt effect
 const use3DTilt = () => {
@@ -69,7 +86,7 @@ const use3DTilt = () => {
 };
 
 // Tilt Card Component
-const TiltCard = ({ item, index, theme }: { item: typeof contactInfo[0], index: number, theme: string }) => {
+const TiltCard = ({ item, index, theme }: { item: ReturnType<typeof toContactInfo>[number], index: number, theme: string }) => {
   const { ref, transform, glareStyle, handleMouseMove, handleMouseLeave, isHovered } = use3DTilt();
 
   return (
@@ -145,6 +162,16 @@ const Contact = () => {
   const [show_chatbot, set_show_chatbot] = useState(false);
   const [is_mobile, set_is_mobile] = useState(false);
   const [is_scrolled, set_is_scrolled] = useState(false);
+  const [contact_info, set_contact_info] = useState<ReturnType<typeof toContactInfo>>([]);
+
+  useEffect(() => {
+    apiClient.getContact()
+      .then(rows => {
+        const info = toContactInfo(rows);
+        set_contact_info(info.length ? info : toContactInfo(fallbackContact));
+      })
+      .catch(() => set_contact_info(toContactInfo(fallbackContact)));
+  }, []);
 
   useEffect(() => {
     const check_mobile = () => {
@@ -228,7 +255,7 @@ const Contact = () => {
               <h2 className="text-2xl md:text-3xl font-serif mb-8">Contact Information</h2>
               
               <ul className="space-y-6">
-                {contactInfo.map((item, index) => (
+                {contact_info.map((item, index) => (
                   <TiltCard key={index} item={item} index={index} theme={theme} />
                 ))}
               </ul>
