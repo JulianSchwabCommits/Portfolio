@@ -57,7 +57,7 @@ const Hero = () => {
           }
         }}
       >
-        A Coder.
+        I build AI bots.
       </motion.h2>
       
       <motion.p 
@@ -71,7 +71,7 @@ const Hero = () => {
           }
         }}
       >
-        Application Developer at Swisscom.
+        Apprentice Application Developer at Swisscom.
       </motion.p>
       
       {/* Scroll Down Arrow */}
