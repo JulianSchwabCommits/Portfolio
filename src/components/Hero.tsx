@@ -73,6 +73,9 @@ const Hero = () => {
       >
         Apprentice Application Developer at Swisscom.
       </motion.p>
+      <p className="mt-3 text-sm text-gray-500">
+        Preview deployment demo
+      </p>
       
       {/* Scroll Down Arrow */}
       <motion.div 
