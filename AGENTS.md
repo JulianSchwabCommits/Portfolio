@@ -4,10 +4,11 @@
 
 This repo is connected to **Cloudflare Pages** (`portfolio`, `portfolio-923.pages.dev`):
 - `main` auto-deploys to production (`https://julianschwab.dev`).
-- Preview deployments auto-deploy **only** for branches matching `*/preview/*` (e.g. `feat/preview/analytics`, `fix/preview/nav`).
+- Preview deployments auto-deploy **only** for branches named `<type>/preview/<name>` where `<type>` is one of `feat`, `feature`, `fix`, `chore`, `refactor`, `docs` (e.g. `feat/preview/analytics`), or `preview/<name>`. Every other branch is skipped by Cloudflare.
+- Cloudflare branch rules do **not** support a leading wildcard (`*/preview/*` never matches), so each type prefix is listed explicitly. To add a new prefix, update `preview_branch_includes` on the Pages project (API or Settings → Builds → Branch control).
 
 When you want to show the user a live UI change or they ask for a preview link:
-1. Create or reuse a branch matching `*/preview/<short-name>` (keep the full branch name ≤ 28 characters so Cloudflare's branch alias URL is predictable and not truncated).
+1. Create or reuse a branch like `feat/preview/<short-name>` (keep the full branch name ≤ 28 characters so Cloudflare's branch alias URL is predictable and not truncated).
 2. Run verification before pushing: `npm run typecheck && npm test && npm run build:prod`.
 3. Push the branch to `origin`: `git push -u origin <branch>`.
 4. Wait for / verify the Cloudflare Pages deployment and get the exact preview URL via GitHub commit statuses:
