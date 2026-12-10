@@ -13,6 +13,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8080',
   'http://localhost:5173',
 ];
+const PREVIEW_ORIGIN_RE = /^https:\/\/[a-z0-9-]+\.portfolio-923\.pages\.dev$/;
 
 const json = (body, status = 200, origin) =>
   new Response(JSON.stringify(body), {
@@ -24,7 +25,7 @@ const json = (body, status = 200, origin) =>
   });
 
 const isAllowedOrigin = (origin) =>
-  !origin || ALLOWED_ORIGINS.includes(origin);
+  !origin || ALLOWED_ORIGINS.includes(origin) || PREVIEW_ORIGIN_RE.test(origin);
 
 const buildSystemPrompt = (experiences, projects) => `You are Max, Julian Schwab's AI assistant on his portfolio website julianschwab.dev.
 Julian is an apprentice application developer at Swisscom in Zurich, Switzerland, focused on AI chatbots and voice bots. Outside work he enjoys endurance sports, kitesurfing, hiking and the gym.

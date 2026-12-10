@@ -85,6 +85,19 @@ describe('/api/chat', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('allows Cloudflare Pages preview origins and rejects lookalikes', async () => {
+    const previewOrigin = 'https://feat-preview-analytics.portfolio-923.pages.dev';
+    const ok = await onRequestPost({ request: post({ messages: [{ sender: 'user', text: 'hi' }] }, previewOrigin), env });
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('Access-Control-Allow-Origin')).toBe(previewOrigin);
+
+    const lookalike = await onRequestPost({
+      request: post({ messages: [{ sender: 'user', text: 'hi' }] }, 'https://evil-portfolio-923.pages.dev'),
+      env,
+    });
+    expect(lookalike.status).toBe(403);
+  });
+
   it('rejects messages that are too long', async () => {
     const res = await onRequestPost({ request: post({ messages: [{ sender: 'user', text: 'a'.repeat(1001) }] }), env });
     expect(res.status).toBe(400);
